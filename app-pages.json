@@ -287,48 +287,89 @@
     }
   },
   "player": {
-    "intro": "Your media. None of the tracking.",
+    "intro": "Your media. Never uploaded.",
     "featureNotes": [
-      "Playback and your library work offline. Your videos, music and history never leave your phone.",
+      "Playback, your library and its built-in cover art all work offline. Your videos, music and history never leave your phone.",
       "Gestures, 0.25x to 4x speed, A-B repeat, bookmarks, chapters, sleep timer, kids lock and picture-in-picture.",
-      "Ten subtitle formats with full SSA/ASS rendering, plus volume boost, equalizer and Bluetooth delay fixing."
+      "Ten subtitle formats with full SSA/ASS rendering, plus an equalizer, Bluetooth delay fixing and volume boost to 150% (200% with Premium)."
     ],
     "functions": [
       [
         "Every video in its folder",
-        "A fast library that opens instantly, with NEW and Watched marks, search, sorting and hidden folders."
+        "A fast library with cover art for every folder, NEW and Watched marks, search and hidden folders. List, Grid or Compact, with a separate layout inside folders."
       ],
       [
         "Gestures that feel natural",
-        "Swipe for brightness and volume, seek with a frame preview, double-tap to skip, pinch to zoom, hold for faster playback."
+        "Swipe for brightness, volume and seeking, double-tap to skip, pinch to zoom, hold for faster playback, and a frame preview on the progress bar."
       ],
       [
         "Subtitles done properly",
-        "SRT, VTT, SSA/ASS and more, with styling, sync, two subtitles at once and the original fonts and effects."
+        "SRT, VTT, SSA/ASS and seven more, with styling, sync and the original fonts and effects of SSA/ASS files. Two subtitles at once with Premium."
       ],
       [
         "Big sound",
-        "Volume boost up to 200%, equalizer, bass boost, surround, reverb, channel modes and Bluetooth delay fixing."
+        "Equalizer with presets, channel modes, Bluetooth delay fixing and volume boost up to 150%. Premium's Sound pro adds bass, surround, reverb, your own presets and 200%."
       ],
       [
         "A real music player too",
-        "Songs, albums, artists and folders, lyrics, playlists, a widget and a mini player."
+        "Songs, albums, artists, folders and playlists, cover art even for songs without their own, lyrics, a widget and a mini player."
       ],
       [
         "Pop-up and background play",
-        "Picture-in-picture, a floating window over other apps, and sound that keeps going with the screen off."
+        "Picture-in-picture and sound that keeps going with the screen off, both free. Premium adds a floating window over other apps."
       ],
       [
         "Handy tools",
-        "Private folder, status saver, Recycle bin, storage browser, cleaner, and backup and restore."
+        "Private folder (up to 10 videos free), status saver, Recycle bin, storage browser and cleaner. Backup and restore comes with Premium."
       ],
       [
         "In your language",
-        "English plus 20 more languages, full right-to-left layout for Arabic and Urdu, and TalkBack support."
+        "English plus 20 more languages, right-to-left layout for Arabic and Urdu, and TalkBack support."
       ]
     ],
-    "screens": {},
-    "upgradeNote": "Offwave Player is free with ads from Google AdMob. Premium, a monthly or yearly subscription or a one-time lifetime purchase through Google Play, removes the ads and adds features such as an unlimited Private folder, the floating window, Sound pro and more colour themes."
+    "screens": {
+      "01-every-video-in-its-folder.webp": [
+        "Every video in its folder",
+        "A fast library with cover art for every folder, NEW marks, search and hidden folders. List, Grid or Compact, with a separate layout inside folders.",
+        "Library"
+      ],
+      "02-pick-up-where-you-left-off.webp": [
+        "Pick up where you left off",
+        "Progress bars, NEW and Watched marks, and a Subtitles badge on videos that have subtitles. Playback resumes where you stopped.",
+        "Library"
+      ],
+      "03-a-complete-player.webp": [
+        "A complete player",
+        "Gestures, 0.25x to 4x speed, A-B repeat, bookmarks, chapters, sleep timer, kids lock and picture-in-picture.",
+        "Player"
+      ],
+      "04-subtitles-done-properly.webp": [
+        "Subtitles done properly",
+        "SRT, VTT, SSA/ASS and seven more, with styling, sync and the original fonts and effects of SSA/ASS files. Two subtitles at once with Premium.",
+        "Player"
+      ],
+      "05-a-real-music-player-too.webp": [
+        "A real music player too",
+        "Songs, albums, artists, folders and playlists, cover art even for songs without their own, lyrics, a widget and a mini player.",
+        "Music & sound"
+      ],
+      "06-big-sound.webp": [
+        "Big sound",
+        "Equalizer with presets, channel modes, Bluetooth delay fixing and volume boost up to 150%. Premium's Sound pro adds bass, surround, reverb, your own presets and 200%.",
+        "Music & sound"
+      ],
+      "07-set-it-up-your-way.webp": [
+        "Set it up your way",
+        "Player, gestures, audio, subtitles, music, library and appearance settings, in English and 20 more languages.",
+        "Settings"
+      ],
+      "08-premium-if-you-want-it.webp": [
+        "Premium, if you want it",
+        "Free with ads. Premium removes them and adds an unlimited Private folder, the floating window, Sound pro, two subtitles at once and more. Monthly, yearly or lifetime.",
+        "Premium"
+      ]
+    },
+    "upgradeNote": "Offwave Player is free with ads from Google AdMob. Premium, a monthly or yearly subscription or a one-time lifetime purchase through Google Play, removes the ads and adds features such as an unlimited Private folder, the floating window, Sound pro, two subtitles at once, backup and restore and more colour themes. Most can be tried once before you buy."
   },
   "rate": {
     "intro": "Exchange rates, explained.",

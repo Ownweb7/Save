@@ -98,7 +98,7 @@ window.ODN_APPS = [
     "policy": "offwave-player-privacy.html",
     "terms": "offwave-player-terms.html",
     "url": "https://play.google.com/store/apps/details?id=com.allcreatormind.offwaveplayer",
-    "desc": "A video and music player for the media on your phone, with full player controls, proper subtitles and big sound. Free with ads; Premium removes them and adds extra features.",
+    "desc": "A video and music player for the media on your phone, with full player controls, proper subtitles, big sound and cover art across your library. Free with ads; Premium removes them and adds extra features.",
     "features": [
       "Your media stays on your phone",
       "A complete player",

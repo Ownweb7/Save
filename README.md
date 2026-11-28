@@ -9,6 +9,8 @@ The official publisher website for ODN & Sons, an independent mobile app studio 
 - **Will Impulse** — a pause before impulse food orders.
 - **GlowCalc** — basic, scientific and tax calculators.
 - **LockClock Aurum** — alarms, timers and stopwatch.
+- **Offwave Player** — a video and music player for the media on your phone.
+- **RateStory** — exchange rates, and the story behind them.
 - **DebitBell** — reminders before automatic bank debits, a balance forecast and spend by platform.
 
 ## Website
