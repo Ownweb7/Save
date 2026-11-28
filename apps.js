@@ -124,5 +124,23 @@ window.ODN_APPS = [
     ],
     "color": "#a9d3b8",
     "page": "ratestory.html"
+  },
+  {
+    "id": "debit",
+    "name": "DebitBell",
+    "tag": "Know before money leaves your bank.",
+    "category": "Finance",
+    "icon": "DebitBell.png",
+    "policy": "debitbell-privacy.html",
+    "terms": "debitbell-terms.html",
+    "url": "https://play.google.com/store/apps/details?id=com.debitbell.app",
+    "desc": "Keep every automatic debit in one place: EMIs, card bills, rent, SIPs and subscriptions. DebitBell reminds you before each one, forecasts whether your balance will cover the next 30 days, and, if you allow it, reads bank SMS on your phone to mark payments and add up what you spend on each platform.",
+    "features": [
+      "Reminders before every debit",
+      "Balance forecast",
+      "Spend by platform"
+    ],
+    "color": "#d9b46a",
+    "page": "debitbell.html"
   }
 ];

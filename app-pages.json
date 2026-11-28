@@ -406,5 +406,82 @@
         "Premium"
       ]
     }
+  },
+  "debit": {
+    "intro": "No more surprise debits.",
+    "featureNotes": [
+      "Choose the day and time; mark paid or snooze straight from the notification.",
+      "See day by day whether your balance covers what is due, with income counted.",
+      "Every payment from bank SMS, added up by app and category, month by month."
+    ],
+    "functions": [
+      [
+        "Track every auto-debit",
+        "EMIs, bills, rent and subscriptions, with monthly or yearly repeats."
+      ],
+      [
+        "Reminders",
+        "A notification before each deduction, at the time you choose."
+      ],
+      [
+        "Balance forecast",
+        "A 30-day forecast warns you before your balance falls short."
+      ],
+      [
+        "Bank SMS detection",
+        "Optional: matching debits are marked paid, read on your phone only."
+      ],
+      [
+        "Spend by platform",
+        "Payments to Swiggy, Amazon and others, added up each month."
+      ],
+      [
+        "Calendar and insights",
+        "Due dates on a calendar, and totals by category and over a year."
+      ]
+    ],
+    "screens": {
+      "01-your-deductions.webp": [
+        "Your deductions",
+        "Everything due this month and next, with a warning when your balance will fall short.",
+        "Tracking"
+      ],
+      "02-balance-forecast.webp": [
+        "Balance forecast",
+        "Your balance walked forward day by day, with each deduction and your monthly income.",
+        "Planning"
+      ],
+      "03-calendar.webp": [
+        "Calendar",
+        "Every due date on a calendar; tap a day to see what is due.",
+        "Planning"
+      ],
+      "04-reminders.webp": [
+        "Reminders",
+        "Each deduction is reminded at the time you choose, with Mark paid and Snooze on the notification.",
+        "Tracking"
+      ],
+      "05-add-a-deduction.webp": [
+        "Add a deduction",
+        "Name, amount, category and due date; monthly and yearly repeats roll forward on their own.",
+        "Tracking"
+      ],
+      "06-spend-by-platform.webp": [
+        "Spend by platform",
+        "Payments read from bank SMS, added up by app, with each payment listed as today, yesterday or days ago.",
+        "Insights"
+      ],
+      "07-spend-by-category.webp": [
+        "Spend by category",
+        "Shopping, food, groceries, travel and bills; tap a category to see every payment in it.",
+        "Insights"
+      ],
+      "08-bank-sms.webp": [
+        "Bank SMS detection",
+        "Optional. Debits that match a deduction are marked paid; messages are read on your phone and never stored.",
+        "Settings"
+      ]
+    },
+    "upgradeNote": "DebitBell is free, with no ads, no in-app purchases and no account. Bank SMS detection is optional and off until you turn it on."
   }
 }
