@@ -43,7 +43,7 @@
 <div class="wrap">
 <span class="eyebrow">DebitBell · App Privacy Policy</span>
 <h1>Privacy Policy</h1>
-<p>Effective 2 December 2026 · Applies to the DebitBell app for Android, made by ODN &amp; Sons</p>
+<p>Effective 3 December 2026 · Applies to the DebitBell app for Android, made by ODN &amp; Sons</p>
 </div>
 </section>
 <main id="main" class="wrap document-layout">
@@ -94,7 +94,7 @@
 <div style="border:1px solid rgba(201,162,75,.3);border-radius:16px;padding:24px 30px;margin:0 0 32px;background:rgba(201,162,75,.05);">
 <p style="margin:0 0 10px;font-size:1.05rem;"><strong>In short</strong></p>
 <p style="margin:0 0 8px;font-size:1.05rem;">DebitBell has no account, no ads and no analytics. Your deductions, balance, income and settings stay on your device and are not sent to us.</p>
-<p style="margin:0 0 8px;font-size:1.05rem;">If you turn on bank SMS detection, messages from banks are read on your phone to mark payments and add up spending. The message text is never stored, and nothing leaves your phone.</p>
+<p style="margin:0 0 8px;font-size:1.05rem;">If you turn on bank SMS detection or tap Scan now, messages from banks are read on your phone to mark payments and add up spending. The message text is never stored, and nothing leaves your phone.</p>
 </div>
 <h2 id="section-1">1. Who we are</h2>
 <p>DebitBell ("the app") is made by ODN &amp; Sons (All Creator Mind) ("we", "us"). This policy explains what happens to your information when you use the app. Where it differs from our general <a href="privacy-policies.html">ODN &amp; Sons Privacy Policy</a>, this policy applies to DebitBell. For the rules on using the app, see the <a href="debitbell-terms.html">DebitBell Terms of Service</a>.</p>
@@ -102,25 +102,26 @@
 <p>The app keeps the following in its private storage on your device:</p>
 <ul>
 <li>the deductions you add: name, amount, category, due date, how often it repeats, when to remind you, how it is paid, any notes, and whether it has been paid;</li>
-<li>your settings, such as reminder time, theme, language and whether app lock is on;</li>
-<li>if you enter them, your bank balance and your monthly income (amount and the day it arrives), used only for the balance forecast;</li>
-<li>if you turn on bank SMS detection, a list of the payments your bank reported (see section 3).</li>
+<li>your settings, such as reminder time, theme, language, currency and whether app lock is on;</li>
+<li>if you enter them, your bank accounts and cards (what you call each one, its last four digits at most, and what is left in it) and your monthly income (amount and the day it arrives), used only for the balance forecast and the totals shown in the app;</li>
+<li>if you turn on bank SMS detection or tap Scan now, a list of the payments your bank reported, and the accounts and cards they were paid from (see section 3).</li>
 </ul>
 <p>We cannot see this information and it is not sent to us. There is no account and no sign-in.</p>
 <h2 id="section-3">3. Bank SMS (optional, off by default)</h2>
 <p>If you turn on <strong>Detect payments from bank SMS</strong>, the app explains what it will do and Android then asks you for permission to receive SMS. When it is on:</p>
 <ul>
-<li>The app looks at new messages as they arrive. It does not read the messages already in your inbox.</li>
+<li>The app looks at new messages as they arrive.</li>
+<li>The messages already in your inbox are read only if you tap <strong>Scan now</strong> in Settings, and only at that moment. The app explains this first, and Android asks you for permission to read SMS. It then checks the bank messages of the last 13 months in the same way as new ones. This works whether or not detection is on.</li>
 <li>Only messages from registered sender names, such as those banks use (for example <code>VM-HDFCBK</code>), are examined. Messages from ordinary phone numbers, such as your personal conversations, are skipped without being read.</li>
-<li>From a bank message the app takes the amount, the balance the bank reports, whether it is a recurring mandate, and the name of who was paid. It uses these to mark a matching deduction as paid, keep your balance figure current, suggest a deduction it does not know about, and add up what you spend on each platform.</li>
-<li>For each payment it keeps the amount, the payee's name and the time, on your device. Entries older than about 13 months are removed automatically, and you can remove any entry yourself.</li>
+<li>From a bank message the app takes the amount, the balance or card limit the bank reports, whether it is a recurring mandate, the name of who was paid, and the bank and last digits (up to four) of the account or card. It uses these to mark a matching deduction as paid, keep your balance figure current, suggest a deduction it does not know about, and add up what you spend on each platform.</li>
+<li>For each payment it keeps the amount, the payee's name, the time, and the account or card it was paid from, on your device. Entries older than about 13 months are removed automatically, and you can remove any entry yourself. For a removed entry only its time is remembered, so that a later scan does not add it again.</li>
 <li><strong>The text of the message is never saved, and nothing is sent anywhere.</strong> The app does not send, delete or change any SMS.</li>
 </ul>
-<p>You can turn this off at any time in the app's Settings, or remove the SMS permission in Android's settings. The rest of the app works the same without it.</p>
+<p>You can turn this off at any time in the app's Settings, or remove the SMS permission in Android's settings. Payments already listed stay until you remove them or clear the app's data. The rest of the app works the same without it.</p>
 <h2 id="section-4">4. App icons and installed apps</h2>
 <p>Next to a deduction or a platform the app shows that brand's icon. If the brand's own app is installed on your phone (Swiggy, Amazon, Netflix and others, from a fixed list built into DebitBell), the app uses its icon. To do this it asks Android whether those particular apps are installed. The answer is used only to draw the icon; it is not stored or sent anywhere, and DebitBell cannot see your other apps.</p>
 <h2 id="section-5">5. Internet use</h2>
-<p>The app uses the internet for one thing: brand logos. When a name matches a well-known brand in the app's list and that brand's app is not installed, the app downloads the brand's icon from Google's public icon service, using only the brand's web address (for example <code>netflix.com</code>). The names, amounts and dates you enter are not part of that request. As with any web request, Google's servers see your device's IP address; see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+<p>The app uses the internet for one thing: brand logos. When a name matches a well-known brand in the app's list and that brand's app is not installed, the app downloads the brand's icon from Google's public icon service, using only the brand's web address (for example <code>netflix.com</code>). The names, amounts and dates you enter are not part of that request. As with any web request, Google's servers see your device's IP address; see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. Bank logos are built into the app and are not downloaded.</p>
 <h2 id="section-6">6. Reminders and notifications</h2>
 <p>Reminders are scheduled on your device by the app itself; no push-notification service is used. This needs the notifications permission and, for reminders at the exact minute, Android's "Alarms &amp; reminders" permission. You can turn either off in Android settings.</p>
 <h2 id="section-7">7. App lock</h2>
@@ -191,7 +192,7 @@
 </footer>
 <div id="toast" class="toast" role="status">
 </div>
-<script src="apps.js?v=463fb8ba">
+<script src="apps.js?v=8b0e03de">
 </script>
 <script src="main.js?v=b8398ec1">
 </script>

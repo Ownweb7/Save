@@ -453,7 +453,8 @@
     "featureNotes": [
       "Choose the day and time; mark paid or snooze straight from the notification.",
       "See day by day whether your balance covers what is due, with income counted.",
-      "Every payment from bank SMS, added up by app and category, month by month."
+      "Every payment from bank SMS, added up by app and category, month by month.",
+      "Swipe between your accounts and cards to see what each one paid and what is left."
     ],
     "functions": [
       [
@@ -471,6 +472,10 @@
       [
         "Bank SMS detection",
         "Optional: matching debits are marked paid, read on your phone only."
+      ],
+      [
+        "Banks and cards",
+        "What each account and card paid this month, what is left, and what is still to pay."
       ],
       [
         "Spend by platform",
@@ -521,6 +526,11 @@
         "Bank SMS detection",
         "Optional. Debits that match a deduction are marked paid; messages are read on your phone and never stored.",
         "Settings"
+      ],
+      "09-banks-and-cards.webp": [
+        "Banks and cards",
+        "Swipe between your bank accounts and cards: what each one paid this month, what is left, and what is still to pay.",
+        "Tracking"
       ]
     },
     "upgradeNote": "DebitBell is free to use, with no ads and no account. DebitBell Pro, an optional annual or lifetime upgrade through Google Play, removes the 8-deduction limit and adds alerts, backups and more. Bank SMS detection is optional and off until you turn it on."
