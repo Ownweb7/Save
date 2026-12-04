@@ -146,12 +146,12 @@ window.ODN_APPS = [
   },
   {
     "id": "fit",
-    "name": "Fit Ledger",
+    "name": "Fork & Fitness",
     "tag": "Eat well. Move more. Keep count.",
     "category": "Health",
-    "icon": "Fit Ledger.png",
-    "policy": "fit-ledger-privacy.html",
-    "terms": "fit-ledger-terms.html",
+    "icon": "Fork and Fitness.png",
+    "policy": "fork-and-fitness-privacy.html",
+    "terms": "fork-and-fitness-terms.html",
     "url": "https://play.google.com/store/apps/details?id=com.fitledger",
     "soon": true,
     "desc": "A calorie and fitness diary that works offline. Choose from over 9,000 foods from cuisines around the world, log them in the unit you use, follow a weekly workout program, plan meals and see your progress. No account and no ads.",
@@ -161,6 +161,6 @@ window.ODN_APPS = [
       "Private by design"
     ],
     "color": "#c9dc6a",
-    "page": "fit-ledger.html"
+    "page": "fork-and-fitness.html"
   }
 ];
