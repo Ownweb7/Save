@@ -69,6 +69,17 @@ ${screens.length ? `<dialog class="gallery-lightbox" aria-labelledby="lightbox-t
   console.log(`${app.page}: ${screens.length} app images`);
 }
 
+// ---- Contact form: one choice per app, from the catalog ----
+// "Which app is this about?" lists every app in apps.js, so a new app appears there too.
+{
+  const file = path.join(root, 'contact.html');
+  const html = fs.readFileSync(file, 'utf8');
+  const options = ['General enquiry', ...catalog.map(app => app.name)].map(name => `<option>${escape(name)}</option>`).join('\n');
+  const updated = html.replace(/(<select id="contact-app" name="app">\n)[\s\S]*?(\n<\/select>)/, `$1${options}$2`);
+  if (updated === html && !html.includes(options)) console.warn('contact.html: app list not found; left unchanged');
+  if (updated !== html) fs.writeFileSync(file, updated);
+}
+
 // ---- Fast loading: small icon copies and cache-busting version tags ----
 // icons/web/<name>.<hash>.webp are small copies of icons/<name>.png, named by the
 // first 8 hex digits of the PNG's SHA-1. When a PNG is replaced (a new upload), its

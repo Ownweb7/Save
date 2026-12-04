@@ -87,6 +87,8 @@ try:
         assert page.evaluate('navigator.clipboard.readText()') == 'support@allcreatormind.com'
         page.locator('#contact-form button[type="submit"]').click()
         assert not page.locator('#contact-message').evaluate('e => e.checkValidity()')
+        # Every app in the catalog can be chosen, after a general option.
+        assert page.locator('#contact-app option').all_text_contents() == ['General enquiry', *[app['name'] for app in catalog]]
         page.locator('#contact-app').select_option(label='GlowCalc')
         page.locator('#contact-topic').select_option(label='Report an issue')
         message = 'Calculator history & keyboard issue on Android 14.'
