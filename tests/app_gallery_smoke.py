@@ -40,7 +40,7 @@ try:
             expect(page.locator('h1')).to_have_text(app['name'])
             expect(page.get_by_role('tabpanel',name='Overview')).to_be_visible()
             assert page.locator('.product-feature-grid h3').all_text_contents()==app['features']
-            assert page.locator('.product-store').get_attribute('href')==app['url']
+            assert page.locator('.product-store').get_attribute('href')==(None if app.get('soon') else app['url'])
             assert page.locator('.product-policy').get_attribute('href')==app['policy']
             files=sorted((root/'App Images'/app['name']).glob('*.png'))
             assert page.locator('.gallery-slide').count()==len(files)

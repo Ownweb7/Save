@@ -534,5 +534,72 @@
       ]
     },
     "upgradeNote": "DebitBell is free to use, with no ads and no account. DebitBell Pro, an optional annual or lifetime upgrade through Google Play, removes the 8-deduction limit and adds alerts, backups and more. Bank SMS detection is optional and off until you turn it on."
+  },
+  "fit": {
+    "intro": "Your day, in numbers that make sense.",
+    "featureNotes": [
+      "Search by dish, cuisine or country, or add your own from a photo of the nutrition label.",
+      "Plans for home or gym, with sets, rest times and personal bests.",
+      "Your diary stays on your phone. Sharing foods, barcode lookup and Health Connect are optional."
+    ],
+    "functions": [
+      [
+        "Food diary",
+        "Calories, protein, carbs and fat against your daily goal."
+      ],
+      [
+        "Any unit",
+        "Log in grams, cups, katoris, pieces and more."
+      ],
+      [
+        "Label scan",
+        "Photograph a nutrition table and check the numbers it fills in."
+      ],
+      [
+        "Workouts",
+        "Weekly programs, a guided session and personal bests."
+      ],
+      [
+        "Fasting and measurements",
+        "A fasting timer, body measurements and progress photos."
+      ],
+      [
+        "Reports",
+        "Save or share your log as a PDF or spreadsheet."
+      ]
+    ],
+    "screens": {
+      "01-home.webp": [
+        "Your day at a glance",
+        "Calories left, macros, water and movement on one screen.",
+        "Food"
+      ],
+      "02-diary.webp": [
+        "Food diary",
+        "Every meal, with protein, carbs, fat and, where a food lists them, fibre, sugar and sodium.",
+        "Food"
+      ],
+      "03-workouts.webp": [
+        "Weekly workout programs",
+        "Know what to train each day, with your place in the program.",
+        "Fitness"
+      ],
+      "04-fasting.webp": [
+        "Fasting timer",
+        "Start a fast, see how far you are and keep a history.",
+        "Fitness"
+      ],
+      "05-progress.webp": [
+        "Weight progress",
+        "Your weight trend by week, month or year.",
+        "Progress"
+      ],
+      "06-measurements.webp": [
+        "Measurements and photos",
+        "Track waist, chest and more. Photos stay on your phone.",
+        "Progress"
+      ]
+    },
+    "upgradeNote": "Logging meals and workouts is free. Fit Ledger Premium, an optional monthly subscription, adds the full food library, quick log, weight tracking, workout plans, personal plans and the weekly review."
   }
 }

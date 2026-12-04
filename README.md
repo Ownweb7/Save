@@ -12,6 +12,7 @@ The official publisher website for ODN & Sons, an independent mobile app studio 
 - **Offwave Player** — a video and music player for the media on your phone.
 - **RateStory** — exchange rates, and the story behind them.
 - **DebitBell** — reminders before automatic bank debits, a balance forecast and spend by platform.
+- **Fit Ledger** — an offline calorie and fitness diary (marked `soon` in `apps.js` until it is on Google Play).
 
 ## Website
 

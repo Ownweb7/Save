@@ -48,7 +48,7 @@ try:
             assert page.locator('h1').inner_text() == app['name']
             assert page.locator('.product-description').inner_text() == app['desc']
             assert page.locator('.product-feature-grid h3').all_text_contents() == app['features']
-            assert page.locator('.product-store').get_attribute('href') == app['url']
+            assert page.locator('.product-store').get_attribute('href') == (None if app.get('soon') else app['url'])
             assert page.locator('.product-policy').get_attribute('href') == app['policy']
             assert page.locator('.site-footer').count() == 1
             page.locator('.product-back').click()

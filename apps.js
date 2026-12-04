@@ -143,5 +143,24 @@ window.ODN_APPS = [
     ],
     "color": "#d9b46a",
     "page": "debitbell.html"
+  },
+  {
+    "id": "fit",
+    "name": "Fit Ledger",
+    "tag": "Eat well. Move more. Keep count.",
+    "category": "Health",
+    "icon": "Fit Ledger.png",
+    "policy": "fit-ledger-privacy.html",
+    "terms": "fit-ledger-terms.html",
+    "url": "https://play.google.com/store/apps/details?id=com.fitledger",
+    "soon": true,
+    "desc": "A calorie and fitness diary that works offline. Choose from over 9,000 foods from cuisines around the world, log them in the unit you use, follow a weekly workout program, plan meals and see your progress. No account and no ads.",
+    "features": [
+      "Foods from around the world",
+      "Weekly workout programs",
+      "Private by design"
+    ],
+    "color": "#c9dc6a",
+    "page": "fit-ledger.html"
   }
 ];
