@@ -65,7 +65,7 @@ try:
         for path, selector in [('apps.html','.studio-backdrop img'), ('about.html','.studio-backdrop img')]:
             page.goto(f'{base_url}/{path}', wait_until='networkidle')
             selected('anime')
-            expect(page.locator(selector)).to_have_attribute('src', 'art/studio-ravens.webp')
+            expect(page.locator(selector)).to_have_attribute('src', 'art/soft/studio-ravens.webp')
         for path in root.glob('*.html'):
             page.goto(f'{base_url}/{path.name}', wait_until='domcontentloaded')
             selected('anime')

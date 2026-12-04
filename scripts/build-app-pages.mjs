@@ -111,3 +111,36 @@ for (const page of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
 }
 for (const m of missing) console.warn(`missing asset, left unversioned: ${m}`);
 console.log(`version tags: ${tagged} asset URLs (${swapped} using small icon copies)`);
+
+// ---- sitemap.xml: every page, at its clean address on the live site ----
+// Rebuilt on every build, so a new page is listed as soon as it exists. robots.txt
+// points search engines here.
+{
+  const site = 'https://www.allcreatormind.com';
+  const names = fs.readdirSync(root).filter(f => f.endsWith('.html')).sort((a, b) => (a !== 'index.html') - (b !== 'index.html') || a.localeCompare(b));
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${names.map(name => `  <url><loc>${site}/${name === 'index.html' ? '' : name.slice(0, -5)}</loc></url>`).join('\n')}\n</urlset>\n`;
+  const sitemapFile = path.join(root, 'sitemap.xml');
+  if (!fs.existsSync(sitemapFile) || fs.readFileSync(sitemapFile, 'utf8') !== sitemap) fs.writeFileSync(sitemapFile, sitemap);
+  console.log(`sitemap.xml: ${names.length} pages`);
+}
+
+// ---- Clean page links, on Vercel only ----
+// vercel.json turns on cleanUrls, so the site answers /apps.html with a redirect to /apps.
+// The pages link to each other as name.html, so they also work on a plain local server
+// (and in tests/). When this build runs on Vercel, those links are rewritten to the clean
+// form, which saves visitors a redirect on every click. The files in git keep .html.
+if (process.env.VERCEL) {
+  const pageNames = new Set(fs.readdirSync(root).filter(f => f.endsWith('.html')));
+  let cleaned = 0;
+  for (const page of pageNames) {
+    const file = path.join(root, page);
+    const before = fs.readFileSync(file, 'utf8');
+    const after = before.replace(/\bhref="([^"?#:/]+\.html)(#[^"]*)?"/g, (whole, target, fragment = '') => {
+      if (!pageNames.has(target)) return whole;
+      cleaned++;
+      return `href="${target === 'index.html' ? '/' : target.slice(0, -5)}${fragment}"`;
+    });
+    if (after !== before) fs.writeFileSync(file, after);
+  }
+  console.log(`clean links: ${cleaned} page links written without .html`);
+}

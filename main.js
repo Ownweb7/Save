@@ -69,7 +69,10 @@
 
   document.querySelector('#policy-select')?.addEventListener('change', event => {
     const allowed = ['privacy-policies.html', ...window.ODN_APPS.map(app => app.policy)];
-    if (allowed.includes(event.target.value)) window.location.href = event.target.value;
+    // On the live site pages have clean URLs (/privacy-policies), and a .html address would
+    // only redirect there; a local preview serves the .html files directly.
+    const target = event.target.value;
+    if (allowed.includes(target)) window.location.href = location.pathname.endsWith('.html') ? target : target.replace(/\.html$/, '');
   });
   const sections = document.querySelectorAll('.content h2[id], #approach');
   if ('IntersectionObserver' in window && sections.length) {

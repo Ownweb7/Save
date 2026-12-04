@@ -89,22 +89,29 @@
     image.src = src;
     return image.decode();
   }
+  // Faint backdrops (the wallpaper and the studio backdrop) use a light 960px copy;
+  // the home page's full-strength hero keeps the full-size art.
+  const isSoft = image => Boolean(image.closest('.studio-backdrop'));
   async function choose(theme, remember = true) {
     const ticket = ++request;
     const src = `art/${theme.image}.webp`;
+    const softSrc = `art/soft/${theme.image}.webp`;
     const detail = `art/${theme.detail || theme.image}.webp`;
     status.textContent = `Loading ${theme.name}…`;
     panel.setAttribute('aria-busy', 'true');
     try {
-      await Promise.all([...new Set([src, ...(eyeImage ? [detail] : [])])].map(preload));
+      const needed = images.map(image => isSoft(image) ? softSrc : src);
+      if (wallpaper) needed.push(softSrc);
+      if (eyeImage) needed.push(detail);
+      await Promise.all([...new Set(needed)].map(preload));
       if (ticket !== request) return;
       stopAnimations();
-      images.forEach(image => { image.src = src; });
+      images.forEach(image => { image.src = isSoft(image) ? softSrc : src; });
       if (eyeImage) {
         eyeImage.src = detail;
         [eyeImage.dataset.eyeLeft, eyeImage.dataset.eyeRight, eyeImage.dataset.eyeY] = theme.eyes;
       }
-      if (wallpaper) wallpaper.style.backgroundImage = `url("${src}")`;
+      if (wallpaper) wallpaper.style.backgroundImage = `url("${softSrc}")`;
       root.dataset.background = theme.id;
       root.dataset.backgroundKind = theme.kind;
       active = theme;

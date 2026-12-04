@@ -56,6 +56,8 @@ Plain HTML, CSS and vanilla JavaScript, with no runtime dependencies. A dependen
 | `backgrounds.js`, `backgrounds.css` | Accessible wallpaper picker, image loading, responsive submenu, and local preference |
 | `art/` | Two main wallpapers and two scroll-transition close-ups, optimized as WebP |
 | `art/thumbnails/` | Two small wallpaper previews; full artwork loads only when needed |
+| `art/soft/` | Light 960px copies of the two wallpapers, used where the artwork is shown faintly (page backdrops and the wallpaper on other pages) |
+| `robots.txt`, `sitemap.xml` | Search-engine guidance; the build rewrites `sitemap.xml` with every page |
 | `studio.js` | Product pointer effects, canvas, scroll effects, and motion control |
 | `icons/` | Existing app artwork |
 | `fonts/` | Locally hosted WOFF2 typefaces and their licenses |
