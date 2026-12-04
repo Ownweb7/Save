@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 from urllib.parse import unquote, urlparse
 import json
+import re
 import shutil
 from playwright.sync_api import sync_playwright, expect
 
@@ -16,6 +17,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 root = Path(__file__).resolve().parents[1]
 catalog = json.loads((root/'apps.js').read_text().split('=',1)[1].strip().rstrip(';'))
+# The same image types, in the same order, as scripts/build-app-pages.mjs puts in each gallery.
+image_types = {'.png','.jpg','.jpeg','.webp','.avif'}
+def app_images(app):
+    return sorted(f for f in (root/'App Images'/app['name']).iterdir() if f.suffix.lower() in image_types)
 server = ThreadingHTTPServer(('127.0.0.1',0), partial(QuietHandler,directory=str(root)))
 Thread(target=server.serve_forever,daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}'
@@ -34,6 +39,7 @@ try:
             expect(page.locator('.gallery-viewport')).not_to_have_attribute('aria-busy','true')
             assert page.locator('.gallery-slide').nth(index).locator('img').evaluate('e=>e.complete && e.naturalWidth===800')
 
+        image_total=0
         for app in catalog:
             requests.clear()
             page.goto(f'{base}/{app["page"]}',wait_until='networkidle')
@@ -41,8 +47,11 @@ try:
             expect(page.get_by_role('tabpanel',name='Overview')).to_be_visible()
             assert page.locator('.product-feature-grid h3').all_text_contents()==app['features']
             assert page.locator('.product-store').get_attribute('href')==(None if app.get('soon') else app['url'])
-            assert page.locator('.product-policy').get_attribute('href')==app['policy']
-            files=sorted((root/'App Images'/app['name']).glob('*.png'))
+            assert page.locator('.product-policy',has_text='Privacy policy').get_attribute('href')==app['policy']
+            if app.get('terms'):
+                assert page.locator('.product-policy',has_text='Terms of service').get_attribute('href')==app['terms']
+            files=app_images(app)
+            image_total+=len(files)
             assert page.locator('.gallery-slide').count()==len(files)
             if files:
                 # Hidden screenshots are not downloaded just to render navigation.
@@ -50,7 +59,8 @@ try:
                 for i,path in enumerate(files):
                     page.locator(f'[data-gallery-index="{i}"]').click()
                     current(i)
-                    src=unquote(page.locator('.gallery-slide').nth(i).locator('img').get_attribute('src'))
+                    # The build adds ?v=<hash> to image URLs for caching; compare the file path.
+                    src=unquote(page.locator('.gallery-slide').nth(i).locator('img').get_attribute('src')).split('?')[0]
                     assert src==str(path.relative_to(root)),src
                 page.get_by_role('tab',name='Functions',exact=True).click()
                 expect(page.locator('#functions')).to_be_visible()
@@ -66,7 +76,7 @@ try:
             expect(page.locator('#details')).to_be_visible()
             expect(page.locator('#overview')).to_be_hidden()
             assert page.locator('#details a[href="contact.html"]').is_visible()
-        print('All five pages: app content, 32 uploaded images, lazy loading, function links and accessible tabs passed.',flush=True)
+        print(f'All {len(catalog)} pages: app content, {image_total} uploaded images, lazy loading, function links and accessible tabs passed.',flush=True)
 
         page.goto(f'{base}/save-plus.html',wait_until='networkidle')
         page.get_by_role('button',name='Appearance',exact=True).click()
@@ -136,17 +146,17 @@ try:
         page=browser.new_page(viewport={'width':1440,'height':1000})
         page.on('pageerror',lambda e:errors.append(str(e)))
         pending=[]
-        page.route('**/02-monthly-plan.png',lambda route:pending.append(route))
+        page.route(re.compile(r'/02-monthly-plan\.webp(\?|$)'),lambda route:pending.append(route))
         page.goto(f'{base}/save-plus.html',wait_until='networkidle')
         page.locator('.gallery-arrows [data-gallery-next]').click()
         expect(page.locator('.gallery-status')).to_contain_text('Loading')
         page.locator('[data-gallery-index="7"]').click()
         current(7)
-        with page.expect_response('**/02-monthly-plan.png'):
+        with page.expect_response(re.compile(r'/02-monthly-plan\.webp(\?|$)')):
             pending.pop().continue_()
         page.wait_for_load_state('networkidle')
         current(7)
-        page.route('**/03-what-if-planner.png',lambda route:route.abort())
+        page.route(re.compile(r'/03-what-if-planner\.webp(\?|$)'),lambda route:route.abort())
         page.locator('[data-gallery-index="2"]').click()
         expect(page.locator('.gallery-status')).to_contain_text('could not load')
         current(7)
@@ -161,7 +171,7 @@ try:
         with nojs.expect_popup() as popup:
             nojs.locator('.gallery-originals a').nth(1).click()
         popup.value.wait_for_load_state()
-        assert '02-monthly-plan.png' in popup.value.url
+        assert '02-monthly-plan.webp' in popup.value.url
         assert not errors,errors
         print('No-JavaScript access to all app information and original images passed; no browser errors.',flush=True)
         browser.close()

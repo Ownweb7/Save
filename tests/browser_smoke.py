@@ -31,10 +31,10 @@ try:
         page.goto(f'{base_url}/apps.html', wait_until='domcontentloaded')
         catalog = page.evaluate('window.ODN_APPS')
 
-        # All five apps share one list; categories and the old grouped layout are gone.
+        # Every app in the catalog shares one list; categories and the old grouped layout are gone.
         assert page.locator('h1').inner_text() == 'Our apps'
         assert page.locator('.studio-projects').count() == 1
-        assert page.locator('.studio-projects > li:visible').count() == 5
+        assert page.locator('.studio-projects > li:visible').count() == len(catalog)
         assert page.locator('[data-filter],[data-category],[data-app-group],#app-search').count() == 0
         assert 'Featured apps' not in page.locator('main').inner_text()
         assert 'Everyday utilities' not in page.locator('main').inner_text()
@@ -49,7 +49,9 @@ try:
             assert page.locator('.product-description').inner_text() == app['desc']
             assert page.locator('.product-feature-grid h3').all_text_contents() == app['features']
             assert page.locator('.product-store').get_attribute('href') == (None if app.get('soon') else app['url'])
-            assert page.locator('.product-policy').get_attribute('href') == app['policy']
+            assert page.locator('.product-policy', has_text='Privacy policy').get_attribute('href') == app['policy']
+            if app.get('terms'):
+                assert page.locator('.product-policy', has_text='Terms of service').get_attribute('href') == app['terms']
             assert page.locator('.site-footer').count() == 1
             page.locator('.product-back').click()
             page.wait_for_url('**/apps.html')
@@ -62,9 +64,9 @@ try:
         page.wait_for_url('**/bond-time.html')
         page.go_back(wait_until='domcontentloaded')
         assert page.locator('h1').inner_text() == 'Save+'
-        page.locator('.product-policy').click()
+        page.locator('.product-policy', has_text='Privacy policy').click()
         page.wait_for_url('**/save-plus-privacy.html')
-        print('One app list, five dedicated app pages and keyboard navigation passed.', flush=True)
+        print(f'One app list, {len(catalog)} dedicated app pages and keyboard navigation passed.', flush=True)
 
         # Studio retains the company information, with its showcase moved to Our Apps.
         page.goto(f'{base_url}/about.html', wait_until='domcontentloaded')
@@ -76,7 +78,7 @@ try:
         assert page.locator('#approach,#our-story,.studio-contact').count() == 3
         page.locator('#navigation').get_by_role('link', name='Our apps', exact=True).click()
         page.wait_for_url('**/apps.html')
-        assert page.locator('.studio-projects a').count() == 5
+        assert page.locator('.studio-projects a').count() == len(catalog)
 
         # Contact composition produces a correctly encoded message without sending it.
         page.goto(f'{base_url}/contact.html', wait_until='domcontentloaded')
@@ -116,13 +118,13 @@ try:
             page.wait_for_url(f'**/{app["policy"]}')
             assert page.locator('#policy-select').input_value() == app['policy']
             assert app['name'] in page.title()
-        print('Clipboard, contact validation/composition, FAQ and five policy destinations passed.', flush=True)
+        print(f'Clipboard, contact validation/composition, FAQ and {len(catalog)} policy destinations passed.', flush=True)
 
         for width in [1440, 768, 390, 320]:
             page.set_viewport_size({'width': width, 'height': 1000})
             page.goto(f'{base_url}/apps.html', wait_until='domcontentloaded')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
-            assert page.locator('.studio-projects > li:visible').count() == 5
+            assert page.locator('.studio-projects > li:visible').count() == len(catalog)
             if width <= 760:
                 menu = page.get_by_role('button', name='Open navigation')
                 menu.click()

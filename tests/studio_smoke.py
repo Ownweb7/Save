@@ -5,6 +5,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+import json
 import shutil
 from playwright.sync_api import sync_playwright
 
@@ -15,6 +16,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 root = Path(__file__).resolve().parents[1]
+catalog = json.loads((root/'apps.js').read_text().split('=',1)[1].strip().rstrip(';'))
+pages = sorted(root.glob('*.html'))
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
 base_url = f'http://127.0.0.1:{server.server_port}'
@@ -57,7 +60,7 @@ try:
         assert page.locator('.site-header').evaluate("e=>getComputedStyle(e).backgroundColor") == 'rgba(0, 0, 0, 0)'
         page.locator('.eye-portal-left').click()
         page.wait_for_url('**/apps.html')
-        assert page.locator('.studio-projects a').count() == 5
+        assert page.locator('.studio-projects a').count() == len(catalog)
         open_eyes()
         page.locator('.eye-portal-right').click()
         page.wait_for_url('**/about.html')
@@ -101,7 +104,7 @@ try:
         page.wait_for_function("document.documentElement.dataset.motion === 'off'")
         assert page.locator('#motion-toggle').is_disabled()
         assert page.locator('.cinematic-intro').evaluate('e=>e.offsetHeight') == 900
-        catalog = page.evaluate('window.ODN_APPS')
+        assert page.evaluate('window.ODN_APPS') == catalog
         page.goto(f'{base_url}/apps.html',wait_until='domcontentloaded')
         assert 'Our apps' in page.locator('h1').inner_text()
         assert page.locator('.creative-world').count() == 0
@@ -137,7 +140,7 @@ try:
 
         for width in [1440, 1024, 768, 600, 390, 320]:
             page.set_viewport_size({'width': width, 'height': 900})
-            for path in root.glob('*.html'):
+            for path in pages:
                 page.goto(f'{base_url}/{path.name}', wait_until='domcontentloaded')
                 page.evaluate('document.fonts.ready')
                 assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), (path.name,width)
@@ -147,7 +150,7 @@ try:
                 if path.name in [app['page'] for app in catalog]:
                     assert page.locator('.product-gallery').count() == 1
                     assert page.locator('.product-gallery').evaluate('e=>{const b=e.getBoundingClientRect();return b.left>=0 && b.right<=innerWidth}'),(path.name,width)
-            print(f'All 16 pages fit {width}px.',flush=True)
+            print(f'All {len(pages)} pages fit {width}px.',flush=True)
         page.set_viewport_size({'width':390,'height':844})
         page.goto(base_url,wait_until='domcontentloaded')
         page.get_by_role('button',name='Open navigation').click()
@@ -164,9 +167,9 @@ try:
         no_js.wait_for_url('**/save-plus.html')
         no_js.locator('.product-back').click()
         no_js.wait_for_url('**/apps.html')
-        assert no_js.locator('.studio-project').count() == 5
+        assert no_js.locator('.studio-project').count() == len(catalog)
         assert no_js.locator('#app-search,[data-filter]').count() == 0
-        assert no_js.locator('.studio-project p:visible').count() == 5
+        assert no_js.locator('.studio-project p:visible').count() == len(catalog)
         no_js.locator('#app-glow .studio-project').click()
         no_js.wait_for_url('**/glowcalc.html')
         assert no_js.locator('h1').inner_text() == 'GlowCalc'
