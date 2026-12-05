@@ -153,7 +153,6 @@ window.ODN_APPS = [
     "policy": "fork-and-fitness-privacy.html",
     "terms": "fork-and-fitness-terms.html",
     "url": "https://play.google.com/store/apps/details?id=com.forkandfitness.app",
-    "soon": true,
     "desc": "A calorie and fitness diary that works offline. Choose from over 9,000 foods from cuisines around the world, log them in the unit you use, follow a weekly workout program, plan meals and see your progress. No account needed. Free with occasional ads; Premium removes them.",
     "features": [
       "Foods from around the world",
