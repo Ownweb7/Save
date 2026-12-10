@@ -601,5 +601,56 @@
       ]
     },
     "upgradeNote": "Logging meals and workouts is free, with an occasional ad. Fork & Fitness Premium, an optional monthly or annual subscription, removes the ads and adds the full food library, quick log, weight tracking, workout plans, personal plans and the weekly review."
+  },
+  "arrowtrek": {
+    "intro": "One thumb. One clear path at a time.",
+    "featureNotes": [
+      "Tap an arrow and it slides off the board if its path to the edge is clear. Clear a numbered switch arrow to open its gate, and clear every arrow to finish. 13,000 campaign levels, from two gentle 3×3 boards to dense Challenge levels.",
+      "One puzzle for every date in the Daily calendar, a Weekly set of seven dated puzzles, and Journey, which reveals 75 places across Forests, Seasons and World Places as you play.",
+      "The home journal changes its artwork and colours with the season. Earn badges, stars and keys, and reveal keepsake shapes in Collections."
+    ],
+    "screens": {
+      "01-find-the-way-out.webp": [
+        "Find the way out",
+        "Tap an arrow to send it along its direction. It escapes only if the line to the edge is clear; other arrows, walls and closed gates block it. Three wrong taps lose an attempt, and restarting is free.",
+        "Play"
+      ],
+      "02-open-your-puzzle-journal.webp": [
+        "Open your puzzle journal",
+        "The home journal opens the campaign at your next level, the daily wheel in Rewards, the Store and Journey, with Collections, Puzzle and Badges below.",
+        "Home"
+      ],
+      "03-a-new-look-every-season.webp": [
+        "A new look every season",
+        "The journal follows the calendar: spring, summer, autumn and winter each bring their own artwork, colours and ornaments.",
+        "Home"
+      ],
+      "04-a-fresh-puzzle-every-day.webp": [
+        "A fresh puzzle every day",
+        "One puzzle for every date, with past days still playable, and a Weekly set of seven dated puzzles. Every 30 Daily clears in a row earn 15 keys.",
+        "Puzzles"
+      ],
+      "05-explore-75-places.webp": [
+        "Explore 75 places",
+        "Journey visits Forests, Seasons and World Places. Every 100 Journey clears reveals the next place in your album.",
+        "Journey"
+      ],
+      "06-reveal-the-keepsakes.webp": [
+        "Reveal the keepsakes",
+        "Collections are shaped puzzles: clear the arrows to reveal a heart, a rocket, a fox and more. Arcade Atlas has 10 free puzzles; After Hours adds 10 more with Premium.",
+        "Collections"
+      ],
+      "07-spin-the-daily-wheel.webp": [
+        "Spin the daily wheel",
+        "Two free spins a day for a chance to win keys. Watching an optional video earns a retry, up to three a day.",
+        "Rewards"
+      ],
+      "08-optional-packs.webp": [
+        "Optional packs",
+        "No Ads, a yearly subscription, skips the ads between levels. Arrow Trek Premium, the Aurora Cosmetic Pack and the Stargazer Arrow Pack are permanent, and key packs are sold separately.",
+        "Store"
+      ]
+    },
+    "upgradeNote": "Arrow Trek is free to play, with an ad that can show between campaign levels and optional videos for a hint, a life refill or a wheel retry. Optional Google Play purchases: Arrow Trek Premium (After Hours collection puzzles 11–20, the Aurora board theme and Prism arrows), the Aurora Cosmetic Pack (included in Premium), the Stargazer Arrow Pack, and packs of 5, 10, 50 or 100 keys. No Ads is a yearly subscription that renews until you cancel it in Google Play and skips the ads between levels; rewarded videos stay optional."
   }
 }

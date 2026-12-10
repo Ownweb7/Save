@@ -161,5 +161,24 @@ window.ODN_APPS = [
     ],
     "color": "#c9dc6a",
     "page": "fork-and-fitness.html"
+  },
+  {
+    "id": "arrowtrek",
+    "name": "Arrow Trek",
+    "tag": "Tap an arrow. Find the way out.",
+    "category": "Games",
+    "icon": "Arrow Trek.png",
+    "policy": "arrow-trek-privacy.html",
+    "terms": "arrow-trek-terms.html",
+    "url": "https://play.google.com/store/apps/details?id=com.odn.arrowtrek",
+    "desc": "A one-thumb arrow puzzle: tap an arrow and it slides off the board if nothing blocks its way, past numbered gates and switches, through the campaign, Daily and Weekly puzzles, Journey and Collections in a seasonal puzzle journal. Free with ads; optional packs and a yearly No Ads subscription.",
+    "features": [
+      "One-thumb arrow puzzles",
+      "Daily, Weekly & Journey",
+      "A journal for every season"
+    ],
+    "color": "#e8a48c",
+    "page": "arrow-trek.html",
+    "soon": true
   }
 ];

@@ -13,6 +13,7 @@ The official publisher website for ODN & Sons, an independent mobile app studio 
 - **RateStory** — exchange rates, and the story behind them.
 - **DebitBell** — reminders before automatic bank debits, a balance forecast and spend by platform.
 - **Fork & Fitness** — an offline calorie and fitness diary (marked `soon` in `apps.js` until it is on Google Play).
+- **Arrow Trek** — a one-thumb arrow puzzle game in a seasonal puzzle journal (marked `soon` in `apps.js` until it is on Google Play).
 
 ## Website
 
