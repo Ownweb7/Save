@@ -178,7 +178,6 @@ window.ODN_APPS = [
       "A journal for every season"
     ],
     "color": "#e8a48c",
-    "page": "arrow-trek.html",
-    "soon": true
+    "page": "arrow-trek.html"
   }
 ];
