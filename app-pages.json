@@ -652,5 +652,46 @@
       ]
     },
     "upgradeNote": "Arrow Trek is free to play, with an ad that can show between campaign levels and optional videos for a hint, a life refill or a wheel retry. Optional Google Play purchases: Arrow Trek Premium (After Hours collection puzzles 11–20, the Aurora board theme and Prism arrows), the Aurora Cosmetic Pack (included in Premium), the Stargazer Arrow Pack, and packs of 5, 10, 50 or 100 keys. No Ads is a yearly subscription that renews until you cancel it in Google Play and skips the ads between levels; rewarded videos stay optional."
+  },
+  "coraldays": {
+    "intro": "When might your next period start?",
+    "featureNotes": [
+      "Mark the first day of your period and add the end date when you know it. Choose when to get a reminder before your next estimated start.",
+      "Record flow, mood, symptoms and energy. Look back at your entries to see which symptoms recur across cycles.",
+      "Add an app lock for extra privacy. You choose where to save any backups or reports you export."
+    ],
+    "screens": {
+      "01-cycle.webp": [
+        "Cycle chart",
+        "Check your cycle day and next estimated period date. Tap a dot to explore another day.",
+        "Tracking"
+      ],
+      "02-checkin.webp": [
+        "Daily check-in",
+        "Log symptoms and how you feel. With Plus, add your own symptoms or track a number, such as hours of sleep.",
+        "Tracking"
+      ],
+      "03-report.webp": [
+        "Monthly report",
+        "See which days you logged, review mood and energy charts and save the month as a PDF with Plus.",
+        "Reports"
+      ],
+      "04-compare.webp": [
+        "Compare cycles",
+        "Choose two of your last six completed cycles in Plus to compare the time between periods and the number of bleeding days you logged.",
+        "Reports"
+      ],
+      "05-theme.webp": [
+        "Themes and icons",
+        "Choose Coral, Lavender, Sage or Berry with Plus. Set the app icon and the colour theme separately.",
+        "Personalisation"
+      ],
+      "06-widget.webp": [
+        "Home screen widgets",
+        "With Plus, show your cycle day or next period estimate on a widget. Choose Private to show only the date.",
+        "Personalisation"
+      ]
+    },
+    "upgradeNote": "Period tracking, the calendar, daily check-ins and reminders are free. CoralDays Plus adds monthly reports, cycle comparisons, PDF exports, custom symptoms and trackers, extra themes and icons, and home screen widgets. Choose a monthly or yearly subscription or a one-time Lifetime purchase through Google Play."
   }
 }

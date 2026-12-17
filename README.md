@@ -14,6 +14,7 @@ The official publisher website for ODN & Sons, an independent mobile app studio 
 - **DebitBell** — reminders before automatic bank debits, a balance forecast and spend by platform.
 - **Fork & Fitness** — an offline calorie and fitness diary (marked `soon` in `apps.js` until it is on Google Play).
 - **Arrow Trek** — a one-thumb arrow puzzle game in a seasonal puzzle journal.
+- **CoralDays** — a cycle journal and period tracker with optional Plus tools. Listed as coming soon until its Play release.
 
 ## Website
 

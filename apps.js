@@ -179,5 +179,23 @@ window.ODN_APPS = [
     ],
     "color": "#e8a48c",
     "page": "arrow-trek.html"
+  },
+  {
+    "id": "coraldays",
+    "name": "CoralDays",
+    "tag": "Your cycle at a glance.",
+    "category": "Health",
+    "icon": "CoralDays.png",
+    "policy": "coraldays-privacy.html",
+    "terms": "coraldays-terms.html",
+    "soon": true,
+    "desc": "Track periods, symptoms and moods with a visual cycle calendar and reminders. Your journal stays on your device, with no account or ads. Core tracking is free. CoralDays Plus adds monthly reports, PDF exports and custom trackers.",
+    "features": [
+      "Cycle chart and calendar",
+      "Daily check-ins",
+      "Private journal"
+    ],
+    "color": "#f5ab9e",
+    "page": "coraldays.html"
   }
 ];
