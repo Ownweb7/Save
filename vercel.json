@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "seo-clean-urls-review": false
+    }
+  },
   "framework": null,
   "buildCommand": "node scripts/build-app-pages.mjs",
   "outputDirectory": ".",

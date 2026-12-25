@@ -3,9 +3,9 @@
   // Keep previously shared homepage section links useful after the page split.
   if (document.body.classList.contains('cinematic-home')) {
     const oldSections = {
-      '#apps': 'apps.html', '#app-preview': 'apps.html#apps',
-      '#creative-world': 'apps.html',
-      '#studio-intro': 'about.html', '#approach': 'about.html#approach'
+      '#apps': 'apps', '#app-preview': 'apps#apps',
+      '#creative-world': 'apps',
+      '#studio-intro': 'about', '#approach': 'about#approach'
     };
     (window.ODN_APPS || []).forEach(app => { oldSections[`#app-${app.id}`] = app.page; });
     const followOldLink = () => {
@@ -68,11 +68,9 @@
   });
 
   document.querySelector('#policy-select')?.addEventListener('change', event => {
-    const allowed = ['privacy-policies.html', ...window.ODN_APPS.map(app => app.policy)];
-    // On the live site pages have clean URLs (/privacy-policies), and a .html address would
-    // only redirect there; a local preview serves the .html files directly.
+    const allowed = ['privacy-policies', ...window.ODN_APPS.map(app => app.policy)];
     const target = event.target.value;
-    if (allowed.includes(target)) window.location.href = location.pathname.endsWith('.html') ? target : target.replace(/\.html$/, '');
+    if (allowed.includes(target)) window.location.href = target;
   });
   const sections = document.querySelectorAll('.content h2[id], #approach');
   if ('IntersectionObserver' in window && sections.length) {

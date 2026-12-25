@@ -2,7 +2,8 @@
 Run: python tests/studio_smoke.py (requires Python Playwright and Chromium).
 """
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
+from site_preview import PageHandler
 from pathlib import Path
 from threading import Thread
 import json
@@ -10,7 +11,7 @@ import shutil
 from playwright.sync_api import sync_playwright
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
+class QuietHandler(PageHandler):
     def log_message(self, *_args):
         pass
 
@@ -59,11 +60,11 @@ try:
         assert float(page.locator('.cinema-stage').evaluate("e=>e.style.getPropertyValue('--eyes-opacity')")) == 1
         assert page.locator('.site-header').evaluate("e=>getComputedStyle(e).backgroundColor") == 'rgba(0, 0, 0, 0)'
         page.locator('.eye-portal-left').click()
-        page.wait_for_url('**/apps.html')
+        page.wait_for_url('**/apps')
         assert page.locator('.studio-projects a').count() == len(catalog)
         open_eyes()
         page.locator('.eye-portal-right').click()
-        page.wait_for_url('**/about.html')
+        page.wait_for_url('**/about')
         assert page.get_by_role('heading', name='The makers. The studio.').is_visible()
         assert page.locator('#approach').count() == 1
         assert '2022' in page.locator('.studio-story').inner_text()
@@ -72,7 +73,7 @@ try:
         assert page.locator('.studio-projects,#selected-work,.studio-collection-link').count() == 0
         assert page.locator('.studio-value-grid article').count() == 3
         page.locator('#navigation').get_by_role('link',name='Our apps',exact=True).click()
-        page.wait_for_url('**/apps.html')
+        page.wait_for_url('**/apps')
         open_eyes()
         page.evaluate("document.activeElement.blur(); window.nativeScrollDone=false; addEventListener('scrollend',()=>window.nativeScrollDone=true,{once:true})")
         page.keyboard.press('End')
@@ -105,7 +106,7 @@ try:
         assert page.locator('#motion-toggle').is_disabled()
         assert page.locator('.cinematic-intro').evaluate('e=>e.offsetHeight') == 900
         assert page.evaluate('window.ODN_APPS') == catalog
-        page.goto(f'{base_url}/apps.html',wait_until='domcontentloaded')
+        page.goto(f'{base_url}/apps',wait_until='domcontentloaded')
         assert 'Our apps' in page.locator('h1').inner_text()
         assert page.locator('.creative-world').count() == 0
         assert page.locator('#app-save').bounding_box()['y'] < 400
@@ -115,17 +116,17 @@ try:
             page.locator(f'#app-{app["id"]} .studio-project').click()
             page.wait_for_url(f'**/{app["page"]}')
             assert page.locator('h1').inner_text() == app['name']
-            page.goto(f'{base_url}/apps.html', wait_until='domcontentloaded')
+            page.goto(f'{base_url}/apps', wait_until='domcontentloaded')
         assert page.locator('#app-search,[data-filter]').count() == 0
         print('Responsive eye targets, portfolio destinations, pause persistence and reduced motion passed.',flush=True)
 
-        page.goto(f'{base_url}/apps.html', wait_until='domcontentloaded')
+        page.goto(f'{base_url}/apps', wait_until='domcontentloaded')
         for app in catalog:
             card = page.locator(f'#app-{app["id"]}')
             assert card.locator('h2').inner_text() == app['name']
             assert card.locator('.studio-project p').inner_text()
             assert card.locator('.studio-project').get_attribute('href') == app['page']
-        page.goto(f'{base_url}/save-plus.html', wait_until='domcontentloaded')
+        page.goto(f'{base_url}/save-plus', wait_until='domcontentloaded')
         # Uploaded image navigation stays available when visual motion is disabled.
         page.emulate_media(reduced_motion='no-preference')
         page.wait_for_function("document.documentElement.dataset.motion === 'on'")
@@ -147,7 +148,7 @@ try:
                 assert page.locator('main').count() == 1
                 assert page.locator('h1').count() == 1
                 assert page.locator('.site-footer').count() == (0 if path.name=='index.html' else 1)
-                if path.name in [app['page'] for app in catalog]:
+                if path.stem in [app['page'] for app in catalog]:
                     assert page.locator('.product-gallery').count() == 1
                     assert page.locator('.product-gallery').evaluate('e=>{const b=e.getBoundingClientRect();return b.left>=0 && b.right<=innerWidth}'),(path.name,width)
             print(f'All {len(pages)} pages fit {width}px.',flush=True)
@@ -155,23 +156,23 @@ try:
         page.goto(base_url,wait_until='domcontentloaded')
         page.get_by_role('button',name='Open navigation').click()
         page.locator('#navigation').get_by_role('link',name='Our apps',exact=True).click()
-        page.wait_for_url('**/apps.html')
+        page.wait_for_url('**/apps')
         assert not page.locator('#navigation').is_visible()
         no_js = browser.new_page(java_script_enabled=False)
         no_js.emulate_media(reduced_motion='reduce')
         no_js.goto(base_url,wait_until='domcontentloaded')
         assert no_js.get_by_role('heading',name='A little wonder. In your everyday.').is_visible()
         no_js.locator('.cinema-enter').click()
-        no_js.wait_for_url('**/apps.html')
+        no_js.wait_for_url('**/apps')
         no_js.locator('#app-save .studio-project').click()
-        no_js.wait_for_url('**/save-plus.html')
+        no_js.wait_for_url('**/save-plus')
         no_js.locator('.product-back').click()
-        no_js.wait_for_url('**/apps.html')
+        no_js.wait_for_url('**/apps')
         assert no_js.locator('.studio-project').count() == len(catalog)
         assert no_js.locator('#app-search,[data-filter]').count() == 0
         assert no_js.locator('.studio-project p:visible').count() == len(catalog)
         no_js.locator('#app-glow .studio-project').click()
-        no_js.wait_for_url('**/glowcalc.html')
+        no_js.wait_for_url('**/glowcalc')
         assert no_js.locator('h1').inner_text() == 'GlowCalc'
         assert not errors,errors
         print('Mobile navigation and no-JavaScript journeys passed; no browser errors.',flush=True)

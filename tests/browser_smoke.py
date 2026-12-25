@@ -2,7 +2,8 @@
 Run: python tests/browser_smoke.py (requires Python Playwright and Chromium).
 """
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
+from site_preview import PageHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import parse_qs, urlparse
@@ -10,7 +11,7 @@ import shutil
 from playwright.sync_api import sync_playwright
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
+class QuietHandler(PageHandler):
     def log_message(self, *_args):
         pass
 
@@ -28,7 +29,7 @@ try:
         page.emulate_media(reduced_motion='reduce')
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
-        page.goto(f'{base_url}/apps.html', wait_until='domcontentloaded')
+        page.goto(f'{base_url}/apps', wait_until='domcontentloaded')
         catalog = page.evaluate('window.ODN_APPS')
 
         # Every app in the catalog shares one list; categories and the old grouped layout are gone.
@@ -54,22 +55,22 @@ try:
                 assert page.locator('.product-policy', has_text='Terms of service').get_attribute('href') == app['terms']
             assert page.locator('.site-footer').count() == 1
             page.locator('.product-back').click()
-            page.wait_for_url('**/apps.html')
+            page.wait_for_url('**/apps')
         page.get_by_role('link', name='Explore Save+', exact=True).first.focus()
         page.keyboard.press('Enter')
-        page.wait_for_url('**/save-plus.html')
+        page.wait_for_url('**/save-plus')
         assert page.locator('h1').inner_text() == 'Save+'
         # Next/previous links visit complete pages; browser Back remains useful.
         page.locator('.product-pagination a').last.click()
-        page.wait_for_url('**/bond-time.html')
+        page.wait_for_url('**/bond-time')
         page.go_back(wait_until='domcontentloaded')
         assert page.locator('h1').inner_text() == 'Save+'
         page.locator('.product-policy', has_text='Privacy policy').click()
-        page.wait_for_url('**/save-plus-privacy.html')
+        page.wait_for_url('**/save-plus-privacy')
         print(f'One app list, {len(catalog)} dedicated app pages and keyboard navigation passed.', flush=True)
 
         # Studio retains the company information, with its showcase moved to Our Apps.
-        page.goto(f'{base_url}/about.html', wait_until='domcontentloaded')
+        page.goto(f'{base_url}/about', wait_until='domcontentloaded')
         assert page.locator('#selected-work,.studio-projects,.studio-collection-link').count() == 0
         assert 'Selected work' not in page.locator('main').inner_text()
         assert 'THE APP COLLECTION' not in page.locator('main').inner_text()
@@ -77,11 +78,11 @@ try:
             assert page.locator(f'main a[href="{app["page"]}"]').count() == 0
         assert page.locator('#approach,#our-story,.studio-contact').count() == 3
         page.locator('#navigation').get_by_role('link', name='Our apps', exact=True).click()
-        page.wait_for_url('**/apps.html')
+        page.wait_for_url('**/apps')
         assert page.locator('.studio-projects a').count() == len(catalog)
 
         # Contact composition produces a correctly encoded message without sending it.
-        page.goto(f'{base_url}/contact.html', wait_until='domcontentloaded')
+        page.goto(f'{base_url}/contact', wait_until='domcontentloaded')
         page.locator('#copyEmail').click()
         page.wait_for_function('document.querySelector("#toast").textContent === "Email address copied."')
         assert page.evaluate('navigator.clipboard.readText()') == 'support@allcreatormind.com'
@@ -115,7 +116,7 @@ try:
 
         # The policy selector reaches each app's published policy and preserves its selection.
         for app in catalog:
-            page.goto(f'{base_url}/privacy-policies.html', wait_until='domcontentloaded')
+            page.goto(f'{base_url}/privacy-policies', wait_until='domcontentloaded')
             page.locator('#policy-select').select_option(app['policy'])
             page.wait_for_url(f'**/{app["policy"]}')
             assert page.locator('#policy-select').input_value() == app['policy']
@@ -124,7 +125,7 @@ try:
 
         for width in [1440, 768, 390, 320]:
             page.set_viewport_size({'width': width, 'height': 1000})
-            page.goto(f'{base_url}/apps.html', wait_until='domcontentloaded')
+            page.goto(f'{base_url}/apps', wait_until='domcontentloaded')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
             assert page.locator('.studio-projects > li:visible').count() == len(catalog)
             if width <= 760:
@@ -146,9 +147,9 @@ try:
                 .filter(href => href.length > 1 && !document.getElementById(href.slice(1)))""")
             assert not missing, (path.name, missing)
         # Shared bookmarks from the former one-page layout reach their new destinations.
-        for fragment, destination in [('apps', 'apps.html'), ('app-preview', 'apps.html#apps'),
-                                      ('creative-world', 'apps.html'),
-                                      ('studio-intro', 'about.html'), ('approach', 'about.html#approach')]:
+        for fragment, destination in [('apps', 'apps'), ('app-preview', 'apps#apps'),
+                                      ('creative-world', 'apps'),
+                                      ('studio-intro', 'about'), ('approach', 'about#approach')]:
             page.goto(f'{base_url}/?v=old#{fragment}', wait_until='domcontentloaded')
             page.wait_for_url(f'**/{destination}')
         for app in catalog:

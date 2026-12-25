@@ -1,6 +1,7 @@
 """App case-study journeys: uploaded images, filters, viewer, tabs and mobile gestures."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
+from site_preview import PageHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import unquote, urlparse
@@ -10,7 +11,7 @@ import shutil
 from playwright.sync_api import sync_playwright, expect
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
+class QuietHandler(PageHandler):
     def log_message(self, *_args):
         pass
 
@@ -75,10 +76,10 @@ try:
             expect(page.get_by_role('tab',name='Details',exact=True)).to_be_focused()
             expect(page.locator('#details')).to_be_visible()
             expect(page.locator('#overview')).to_be_hidden()
-            assert page.locator('#details a[href="contact.html"]').is_visible()
+            assert page.locator('#details a[href="contact"]').is_visible()
         print(f'All {len(catalog)} pages: app content, {image_total} uploaded images, lazy loading, function links and accessible tabs passed.',flush=True)
 
-        page.goto(f'{base}/save-plus.html',wait_until='networkidle')
+        page.goto(f'{base}/save-plus',wait_until='networkidle')
         page.get_by_role('button',name='Appearance',exact=True).click()
         current(7)
         expect(page.locator('.gallery-count')).to_have_text('01 / 01')
@@ -123,7 +124,7 @@ try:
 
         mobile=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce')
         mobile.on('pageerror',lambda e:errors.append(str(e)))
-        mobile.goto(f'{base}/save-plus.html',wait_until='networkidle')
+        mobile.goto(f'{base}/save-plus',wait_until='networkidle')
         mobile.locator('.gallery-viewport').scroll_into_view_if_needed()
         b=mobile.locator('.gallery-viewport').bounding_box()
         client=mobile.context.new_cdp_session(mobile)
@@ -147,7 +148,7 @@ try:
         page.on('pageerror',lambda e:errors.append(str(e)))
         pending=[]
         page.route(re.compile(r'/02-monthly-plan\.webp(\?|$)'),lambda route:pending.append(route))
-        page.goto(f'{base}/save-plus.html',wait_until='networkidle')
+        page.goto(f'{base}/save-plus',wait_until='networkidle')
         page.locator('.gallery-arrows [data-gallery-next]').click()
         expect(page.locator('.gallery-status')).to_contain_text('Loading')
         page.locator('[data-gallery-index="7"]').click()
@@ -163,7 +164,7 @@ try:
         print('Slow image races and failed downloads preserve the latest usable image.',flush=True)
 
         nojs=browser.new_page(java_script_enabled=False,reduced_motion='reduce')
-        nojs.goto(f'{base}/save-plus.html',wait_until='networkidle')
+        nojs.goto(f'{base}/save-plus',wait_until='networkidle')
         assert nojs.locator('.gallery-originals a').count()==8
         expect(nojs.locator('#overview')).to_be_visible()
         expect(nojs.locator('#functions')).to_be_visible()

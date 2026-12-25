@@ -66,13 +66,15 @@ Plain HTML, CSS and vanilla JavaScript, with no runtime dependencies. A dependen
 
 ## Run locally
 
-Open `index.html`, or serve the folder:
+Serve the checked-in pages at their extensionless URLs:
 
 ```sh
-python -m http.server 3000
+python tests/site_preview.py
 ```
 
-Visit `http://localhost:3000`. An HTTP server enables more reliable browser features than opening files directly; clipboard support also depends on browser permissions and a secure context.
+Visit `http://localhost:3000`. The preview maps clean page URLs to the HTML files on disk.
+
+Run `python tests/seo_routes.py` to check navigation, policy access, redirect configuration, canonical tags and the sitemap. After a manual release, `python tests/seo_routes.py --live` also checks production HTTP responses.
 
 ## Deploy
 

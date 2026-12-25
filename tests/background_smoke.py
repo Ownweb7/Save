@@ -1,13 +1,14 @@
 """Exercise wallpaper selection, persistence, loading failures and accessible controls."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
+from site_preview import PageHandler
 from pathlib import Path
 from threading import Thread
 import shutil
 from playwright.sync_api import sync_playwright, expect
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
+class QuietHandler(PageHandler):
     def log_message(self, *_args):
         pass
 

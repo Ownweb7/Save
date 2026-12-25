@@ -4,6 +4,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const origin = 'https://www.allcreatormind.com';
+const canonicalUrl = file => origin + (file === 'index.html' ? '/' : '/' + path.basename(file, '.html'));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'apps.js'), 'utf8').replace(/^window\.ODN_APPS\s*=\s*/, '').replace(/;\s*$/, ''));
 const details = JSON.parse(fs.readFileSync(path.join(root, 'app-pages.json'), 'utf8'));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
@@ -44,7 +46,7 @@ for (const [index, app] of catalog.entries()) {
     <div class="gallery-brand"><span class="case-eyebrow">ODN &amp; SONS / ${escape(app.category.toUpperCase())}</span><div class="brand-art-orbit" aria-hidden="true"></div><img src="${url(`icons/${app.icon}`)}" alt="${escape(app.name)} app icon" width="180" height="180"><h2>${escape(app.name)}</h2><p>${escape(app.tag)}</p><span class="gallery-brand-note">${escape(app.tag.toUpperCase())}</span></div>`;
   const heading = `<div class="case-heading"><p class="case-eyebrow">${number(index+1)} / ${escape(app.category.toUpperCase())} · ANDROID APP</p><div class="case-title"><img src="${url(`icons/${app.icon}`)}" alt="" width="52" height="52"><h1 id="product-title">${escape(app.name)}</h1></div><p class="product-tagline">${escape(app.tag)}</p><p class="case-byline">DESIGNED &amp; BUILT BY ODN &amp; SONS</p>${app.terms ? `<p class="case-legal"><a href="${app.policy}">Privacy policy</a><span aria-hidden="true">·</span><a href="${app.terms}">Terms of service</a></p>` : ''}</div>`;
   const markup = `<main id="main" class="app-case" style="--app-color:${app.color}">
-<div class="case-topline"><a class="product-back" href="apps.html"><span aria-hidden="true">←</span> All apps</a><span class="case-edition">THE APP COLLECTION <i>/</i> ${number(index+1)} OF ${number(catalog.length)}</span></div>
+<div class="case-topline"><a class="product-back" href="apps"><span aria-hidden="true">←</span> All apps</a><span class="case-edition">THE APP COLLECTION <i>/</i> ${number(index+1)} OF ${number(catalog.length)}</span></div>
 <div class="case-layout">
   ${heading}
   <section class="product-gallery" aria-label="${escape(app.name)} gallery">${gallery}</section>
@@ -52,7 +54,7 @@ for (const [index, app] of catalog.entries()) {
     <div class="detail-tabs" role="tablist" aria-label="App information" hidden>${['Overview','Functions','Details'].map((name,i) => `<button type="button" role="tab" id="tab-${name.toLowerCase()}" aria-controls="${name.toLowerCase()}" aria-selected="${i===0}" tabindex="${i===0 ? 0 : -1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">${tabIcons[i]}</svg>${name}</button>`).join('')}</div>
     <section class="detail-panel" id="overview" aria-labelledby="overview-title"><h2 id="overview-title">${escape(data.intro)}</h2><p class="product-description">${escape(app.desc)}</p><ul class="product-feature-grid">${app.features.map((feature,i) => `<li><span>${number(i+1)}</span><div><h3>${escape(feature)}</h3><p>${escape(data.featureNotes[i])}</p></div></li>`).join('')}</ul><dl class="case-facts"><div><dt>Platform</dt><dd>Android</dd></div><div><dt>Category</dt><dd>${escape(app.category)}</dd></div><div><dt>Studio</dt><dd>ODN &amp; Sons</dd></div></dl></section>
     <section class="detail-panel" id="functions" aria-labelledby="functions-title"><h2 id="functions-title">A closer look at the functions.</h2><p class="panel-intro">${screens.length ? 'Choose a function to see it in the gallery.' : 'Simple tools to help you make time for what matters.'}</p><ol class="function-list">${functions.map(([title,desc,slide],i) => `<li>${slide !== undefined ? `<a class="function-jump" href="${screens[slide].src}" target="_blank" rel="noopener" data-show-screen="${slide}">` : '<div class="function-description">'}<span class="function-number">${number(i+1)}</span><span><strong>${escape(title)}</strong><span class="function-copy">${escape(desc)}</span></span>${slide !== undefined ? `<span class="function-arrow" aria-hidden="true">${arrow}</span></a>` : '</div>'}</li>`).join('')}</ol></section>
-    <section class="detail-panel" id="details" aria-labelledby="details-title"><h2 id="details-title">The useful details.</h2><div class="detail-note"><h3>Made for Android</h3><p>${app.soon ? `${escape(app.name)} is coming soon to Google Play.` : `Find ${escape(app.name)} on Google Play for current availability, device compatibility and any optional upgrades.`}</p></div>${data.upgradeNote ? `<div class="detail-note"><h3>Included and Premium</h3><p>${escape(data.upgradeNote)}</p></div>` : ''}<div class="detail-note"><h3>Your privacy</h3><p>Read the app-specific policy for information about data and permissions.</p><a href="${app.policy}">Read the privacy policy ${arrow}</a></div>${app.terms ? `<div class="detail-note"><h3>Terms of service</h3><p>The terms that apply to using ${escape(app.name)}.</p><a href="${app.terms}">Read the terms of service ${arrow}</a></div>` : ''}<div class="detail-note"><h3>A little help?</h3><p>Questions or feedback about ${escape(app.name)}? Talk to our independent studio in Hisar, India.</p><a href="contact.html">Contact the studio ${arrow}</a></div></section>
+    <section class="detail-panel" id="details" aria-labelledby="details-title"><h2 id="details-title">The useful details.</h2><div class="detail-note"><h3>Made for Android</h3><p>${app.soon ? `${escape(app.name)} is coming soon to Google Play.` : `Find ${escape(app.name)} on Google Play for current availability, device compatibility and any optional upgrades.`}</p></div>${data.upgradeNote ? `<div class="detail-note"><h3>Included and Premium</h3><p>${escape(data.upgradeNote)}</p></div>` : ''}<div class="detail-note"><h3>Your privacy</h3><p>Read the app-specific policy for information about data and permissions.</p><a href="${app.policy}">Read the privacy policy ${arrow}</a></div>${app.terms ? `<div class="detail-note"><h3>Terms of service</h3><p>The terms that apply to using ${escape(app.name)}.</p><a href="${app.terms}">Read the terms of service ${arrow}</a></div>` : ''}<div class="detail-note"><h3>A little help?</h3><p>Questions or feedback about ${escape(app.name)}? Talk to our independent studio in Hisar, India.</p><a href="contact">Contact the studio ${arrow}</a></div></section>
     <div class="product-actions">${app.soon ? '<span class="btn btn-gold product-store">Coming soon to Google Play</span>' : `<a class="btn btn-gold product-store" href="${escape(app.url)}" target="_blank" rel="noopener">Get on Google Play ${arrow}</a>`}<a class="product-policy" href="${app.policy}">Privacy policy</a>${app.terms ? `<a class="product-policy" href="${app.terms}">Terms of service</a>` : ''}</div>
     <p class="case-signature">THOUGHTFULLY MADE. <span>FOR YOUR EVERYDAY.</span></p>
   </article>
@@ -60,7 +62,7 @@ for (const [index, app] of catalog.entries()) {
 <nav class="product-pagination" aria-label="Explore more apps"><a href="${previous.page}"><span>← PREVIOUS APP</span><strong>${escape(previous.name)}</strong></a><a href="${next.page}"><span>NEXT APP →</span><strong>${escape(next.name)}</strong></a></nav>
 ${screens.length ? `<dialog class="gallery-lightbox" aria-labelledby="lightbox-title"><div class="lightbox-toolbar"><h2 id="lightbox-title">${escape(app.name)} / <span>${escape(screens[0].title)}</span></h2><div><button type="button" data-viewer-zoom aria-pressed="false">Actual size</button><button type="button" data-viewer-close aria-label="Close image viewer">✕</button></div></div><div class="lightbox-stage"><img alt=""></div><div class="lightbox-footer"><button type="button" data-gallery-prev aria-label="Previous image">${chevron('prev')}</button><p class="lightbox-caption"></p><button type="button" data-gallery-next aria-label="Next image">${chevron('next')}</button></div></dialog>` : ''}
 </main>`;
-  const filename = path.join(root, app.page);
+  const filename = path.join(root, `${app.page}.html`);
   let html = fs.readFileSync(filename, 'utf8');
   html = html.replace(/<main\b[\s\S]*?<\/main>/, markup);
   if (!/href="app-pages\.css(\?v=[^"]*)?"/.test(html)) html = html.replace('</head>', '<link rel="stylesheet" href="app-pages.css">\n</head>');
@@ -103,7 +105,12 @@ const missing = new Set();
 for (const page of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
   const file = path.join(root, page);
   const before = fs.readFileSync(file, 'utf8');
-  const after = before.replace(/\b(src|href)="([^"]+)"/g, (whole, attr, url) => {
+  const canonical = `<link rel="canonical" href="${canonicalUrl(page)}">`;
+  const canonicalTag = /<link rel="canonical" href="[^"]*">/;
+  const withCanonical = canonicalTag.test(before)
+    ? before.replace(canonicalTag, canonical)
+    : before.replace('</head>', canonical + '\n</head>');
+  const after = withCanonical.replace(/\b(src|href)="([^"]+)"/g, (whole, attr, url) => {
     if (!isAsset(url)) return whole;
     // backgrounds.js swaps the background art by its plain URL; a version tag here
     // would make browsers download each picture twice, so art/ stays untagged.
@@ -127,31 +134,9 @@ console.log(`version tags: ${tagged} asset URLs (${swapped} using small icon cop
 // Rebuilt on every build, so a new page is listed as soon as it exists. robots.txt
 // points search engines here.
 {
-  const site = 'https://www.allcreatormind.com';
   const names = fs.readdirSync(root).filter(f => f.endsWith('.html')).sort((a, b) => (a !== 'index.html') - (b !== 'index.html') || a.localeCompare(b));
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${names.map(name => `  <url><loc>${site}/${name === 'index.html' ? '' : name.slice(0, -5)}</loc></url>`).join('\n')}\n</urlset>\n`;
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${names.map(name => `  <url><loc>${canonicalUrl(name)}</loc></url>`).join('\n')}\n</urlset>\n`;
   const sitemapFile = path.join(root, 'sitemap.xml');
   if (!fs.existsSync(sitemapFile) || fs.readFileSync(sitemapFile, 'utf8') !== sitemap) fs.writeFileSync(sitemapFile, sitemap);
   console.log(`sitemap.xml: ${names.length} pages`);
-}
-
-// ---- Clean page links, on Vercel only ----
-// vercel.json turns on cleanUrls, so the site answers /apps.html with a redirect to /apps.
-// The pages link to each other as name.html, so they also work on a plain local server
-// (and in tests/). When this build runs on Vercel, those links are rewritten to the clean
-// form, which saves visitors a redirect on every click. The files in git keep .html.
-if (process.env.VERCEL) {
-  const pageNames = new Set(fs.readdirSync(root).filter(f => f.endsWith('.html')));
-  let cleaned = 0;
-  for (const page of pageNames) {
-    const file = path.join(root, page);
-    const before = fs.readFileSync(file, 'utf8');
-    const after = before.replace(/\bhref="([^"?#:/]+\.html)(#[^"]*)?"/g, (whole, target, fragment = '') => {
-      if (!pageNames.has(target)) return whole;
-      cleaned++;
-      return `href="${target === 'index.html' ? '/' : target.slice(0, -5)}${fragment}"`;
-    });
-    if (after !== before) fs.writeFileSync(file, after);
-  }
-  console.log(`clean links: ${cleaned} page links written without .html`);
 }
